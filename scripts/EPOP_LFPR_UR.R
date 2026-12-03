@@ -576,6 +576,7 @@ bls_combined <- blsMICounty %>%
 ##### Resident Population Estimates #####
 
 # 2024 estimates, edit to 2025 when it is released
+# 2025 estimates, edit to 2026 when it is released (likely May or June of 2027)
 urls <- "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-agesex-26.csv"
 
 class(urls)
@@ -658,10 +659,10 @@ bls_combined_popest <- bls_combined_popest %>%
   select(-AGE16PLUS_TOT_2026, -AGE16PLUS_TOT_2027, -AGE16PLUS_TOT_2025_07_01) %>%
   distinct(county_fips, period, .keep_all = TRUE)
 
-# filter to last 13 months  
+# filter to last 13 months (edited to 13 (14) for Oct26 due to Oct25being imputed)
 bls_combined_popest <- bls_combined_popest %>%
   mutate(period_date = my(period)) %>%
-  filter(period_date >= max(period_date) %m-% months(12))
+  filter(period_date >= max(period_date) %m-% months(13))
 
 # mark preliminary or estimated data
 bls_combined_popest <- bls_combined_popest %>%

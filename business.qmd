@@ -1083,24 +1083,24 @@ income_table <- income %>%
   mutate(
     
     # Formatted values
-    `2024 Rank` = rank_2024,
+    `2025 Rank` = rank_2025,
     
-    `Growth Rank` = pc_rank_2024,
+    `Growth Rank` = pc_rank_2025,
     
-    `2024 Per Capita Income` = paste0(
+    `2025 Per Capita Income` = paste0(
       "$",
       formatC(
-        DataValue_2024,
+        DataValue_2025,
         format = "f",
         digits = 0,
         big.mark = ","
       )
     ),
     
-    `2024 vs. 2023` = paste0(
+    `2025 vs. 2024` = paste0(
       sprintf(
         "%.1f",
-        pct_24_23
+        pct_25_24
       ),
       "%"
     ),
@@ -1111,17 +1111,18 @@ Trend = pmap(
     DataValue_2021,
     DataValue_2022,
     DataValue_2023,
-    DataValue_2024
+    DataValue_2024,
+    DataValue_2025
   ),
   ~ make_sparkline(c(...))
 )
   ) %>%
   select(
     GeoName,
-    `2024 Rank`,
+    `2025 Rank`,
     `Growth Rank`,
-    `2024 Per Capita Income`,
-    `2024 vs. 2023`,
+    `2025 Per Capita Income`,
+    `2025 vs. 2024`,
     Trend
   )
 
@@ -1149,11 +1150,11 @@ kable(
   table.attr = 'id="incomeTable"',
   col.names = c(
     "County",
-    "2024 Rank",
+    "2025 Rank",
     "Growth Rank in State",
-    "2024 Per Capita<br>Income",
-    "2024 vs. 2023<br>Percent Change",
-    "Per Capita Income:<br>2020–2024"
+    "2025 Per Capita<br>Income",
+    "2025 vs. 2024<br>Percent Change",
+    "Per Capita Income:<br>2020–2025"
   ),
   align = c(
     "l",
